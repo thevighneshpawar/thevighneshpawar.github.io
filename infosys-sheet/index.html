@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Infosys SP and DSE coding-round practice sheet: 78 previous-year and sample problems, a 15-day plan, and a personal progress tracker."
+    />
+    <meta name="author" content="Vighnesh Pawar" />
+    <meta property="og:title" content="Infosys SP & DSE coding PYQ sheet — Vighnesh Pawar" />
+    <meta
+      property="og:description"
+      content="78 coding-round problems for Infosys Specialist Programmer and DSE, with sources, a 15-day plan, and progress saved in the browser."
+    />
+    <meta property="og:url" content="https://vighnesh.is-a.dev/infosys-sheet/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://vighnesh.is-a.dev/assets/images/cropped_image1.png" />
+    <link rel="canonical" href="https://vighnesh.is-a.dev/infosys-sheet/" />
+    <link rel="shortcut icon" href="../assets/images/cropped_image1.png" type="image/x-icon" />
+    <title>Infosys SP &amp; DSE coding sheet — Vighnesh Pawar</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          screens: {
+            xs: "475px",
+            sm: "640px",
+            md: "768px",
+            lg: "1024px",
+            xl: "1280px",
+            "2xl": "1536px",
+          },
+          extend: {
+            colors: {
+              zinc: {
+                950: "#09090b",
+                900: "#121215",
+                850: "#18181c",
+                800: "#27272a",
+                750: "#333338",
+                700: "#3f3f46",
+              },
+              indigo: {
+                300: "#a5b4fc",
+                400: "#818cf8",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+              },
+              violet: {
+                400: "#a78bfa",
+                500: "#8b5cf6",
+                600: "#7c3aed",
+              },
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "-apple-system", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="sheet.css" />
+  </head>
+  <body class="selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300">
+    <a class="skip-link" href="#sheet">Skip to problems</a>
+
+    <header class="fixed top-4 left-0 z-50 flex justify-center w-full px-4 pointer-events-none">
+      <nav
+        class="nav-pill pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 py-2 rounded-full max-w-xl w-full"
+        aria-label="Sheet"
+      >
+        <a href="../" class="flex items-center gap-2.5 font-semibold text-xs sm:text-sm tracking-tight shrink-0">
+          <img
+            src="../assets/images/cropped_image1.png"
+            alt=""
+            class="w-6 h-6 rounded-full object-cover ring-1 ring-indigo-500/50"
+          />
+          <span class="text-slate-900 dark:text-zinc-100">Vighnesh</span>
+        </a>
+        <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+          <a href="#sheet" class="nav-link text-slate-500 dark:text-zinc-400">Sheet</a>
+          <a href="#plan" class="nav-link text-slate-500 dark:text-zinc-400">Plan</a>
+          <a href="#revision" class="nav-link text-slate-500 dark:text-zinc-400 hidden sm:inline">Mocks</a>
+          <a href="#java" class="nav-link text-slate-500 dark:text-zinc-400 hidden md:inline">Java</a>
+        </div>
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle light and dark mode">
+          <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-16">
+      <section aria-labelledby="page-title">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
+          Coding round
+        </span>
+        <h1 id="page-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Infosys SP &amp; DSE coding PYQ sheet
+        </h1>
+        <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-slate-600 dark:text-zinc-400">
+          78 problems for the Infosys SP / DSE coding round: 57 reported previous-year questions (45 from the online test, 12 from onsite rounds), 12 official Infosys samples and 9 pattern drills, each with a free place to submit in Java.
+        </p>
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <p class="hero-count">
+                <span id="heroSolved">0</span><span class="hero-den">/<span id="heroTotal">78</span></span>
+              </p>
+              <p class="hero-label">Solved on this device</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" id="exportBtn" class="quiet-btn">Export</button>
+              <button type="button" id="importBtn" class="quiet-btn">Import</button>
+              <button type="button" id="resetBtn" class="quiet-btn quiet-danger">Reset</button>
+              <input id="importFile" type="file" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <div
+            class="overall-track"
+            id="overallTrack"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="78"
+            aria-valuenow="0"
+            aria-label="Problems solved"
+          >
+            <div class="overall-fill" id="overallFill"></div>
+          </div>
+          <p id="heroMeta" class="hero-meta">0 to revise · 78 not started</p>
+          <p id="trackerMsg" class="tracker-msg" role="status"></p>
+        </div>
+        <noscript>
+          <p class="mt-4 text-sm text-slate-600 dark:text-zinc-400">JavaScript is required for the problem list, filters, and saved progress.</p>
+        </noscript>
+      </section>
+
+      <section id="verdict" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">How to read this</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Verdict</h2>
+        </div>
+        <div class="callout">
+          <strong class="lead">No single free sheet is good enough on its own.</strong>
+          <p class="note">
+            The closest free things are Infosys’s own HackWithInfy 2025 sample PDF (14 real-format problems, no solutions) and the Infosys page on interviewexperiences.in (recent 2026 OA write-ups). Popular GitHub and PrepInsta lists are mostly classic or “similar pattern” problems, not reported exam questions. This sheet pulls every question I could trace to a candidate report, so treat it as the main list.
+          </p>
+        </div>
+        <p class="note">
+          PYQ means a candidate publicly reported it from an Infosys test; the link is the report. Problems are rewritten in my own words; reports are from memory, so details can differ. Similar pattern means the practice link is the closest free judge, not the same question.
+        </p>
+      </section>
+
+      <section id="pattern" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">What the round looks like</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Exam pattern 2025–26</h2>
+        </div>
+        <div class="panel">
+          <table class="stack-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">What candidates report</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Item">HackWithInfy round 1 / older OA</td>
+                <td data-label="What candidates report">3 questions in 3 hours, Easy / Medium / Hard, marks often given as 20 / 30 / 50</td>
+                <td data-label="Source"><a href="https://prepinsta.com/infosys-sp-and-dse/syllabus/" target="_blank" rel="noopener noreferrer">PrepInsta pattern</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">Off-campus and on-campus OA since Dec 2025</td>
+                <td data-label="What candidates report">4 questions in 3 hours: Easy, Medium, Hard, Complex, about 12 hidden test cases each</td>
+                <td data-label="Source"><a href="https://www.naukri.com/code360/interview-experiences/infosys-pvt-limited/interview-experience-by-shivam-krishna-srivastava-on-campus-dec-2025" target="_blank" rel="noopener noreferrer">Code360, 14 Dec 2025</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">Platform</td>
+                <td data-label="What candidates report">Infosys Wingspan app, locked full-screen, function stubs in Java / C++ / Python</td>
+                <td data-label="Source"><a href="https://www.geeksforgeeks.org/interview-experiences/infosys-oa-experience-for-specialist-programmer/" target="_blank" rel="noopener noreferrer">GeeksforGeeks, Dec 2025</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">Real difficulty</td>
+                <td data-label="What candidates report">Codeforces about 1800–1900 for HWI; “Easy” is often LeetCode Medium-Hard</td>
+                <td data-label="Source"><a href="https://medium.com/@jyotsnas0306/my-infosys-sp-interview-experience-through-hwi-2025-46be2506ace2" target="_blank" rel="noopener noreferrer">Medium, HWI 2025</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">Cutoff (3-question format)</td>
+                <td data-label="What candidates report">About 2–2.5 solved for SP, 1.5 for DSE</td>
+                <td data-label="Source"><a href="https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-sp-role-1/" target="_blank" rel="noopener noreferrer">GeeksforGeeks, Sep 2025</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">Cutoff (4-question format)</td>
+                <td data-label="What candidates report">Pass 50–70% of test cases across 2–3 questions; one 2026 portal stated 70%</td>
+                <td data-label="Source"><a href="https://interviewexperiences.in/experience/infosys/infosys-off-campus-on-site-oa-experience" target="_blank" rel="noopener noreferrer">interviewexperiences.in, Sep 2026</a></td>
+              </tr>
+              <tr>
+                <td data-label="Item">After the OA</td>
+                <td data-label="What candidates report">Onsite: 1 of 2 coding questions in 30–45 min on Wingspan, then paper coding, SQL, OOP, projects</td>
+                <td data-label="Source"><a href="https://leetcode.com/discuss/post/7233305/specialist-programmer-interview-experien-46bs/" target="_blank" rel="noopener noreferrer">LeetCode Discuss, Sep 2025</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Cutoffs are what candidates saw on their campus or slot; Infosys does not publish them. Partial marks per test case exist, so a brute force that passes a few cases is worth submitting.</p>
+      </section>
+
+      <section id="topics" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">Where the marks are</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Most-asked topics in reported OAs</h2>
+        </div>
+        <div id="topicBars" class="bar-list" aria-label="Top topics among online-test previous-year questions"></div>
+        <p class="note">Counted over the <span id="oaCount">45</span> online-test PYQs in this sheet. DP in its forms (partition, circular, bitmask, LIS, grid) together is the biggest block; number theory and segment trees come next.</p>
+      </section>
+
+      <section id="sheet" class="space-y-5">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">78 questions</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">The sheet</h2>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Day progress</h3>
+          <div id="dayGrid" class="day-grid" role="group" aria-label="Filter and progress by day"></div>
+        </div>
+
+        <div
+          id="tierRow"
+          class="tier-row"
+          role="radiogroup"
+          aria-label="Filter by tier. Fractions are solved out of the total in that tier."
+        >
+          <button type="button" class="tier-btn" role="radio" data-tier="All" aria-checked="true">
+            <span>All</span><span class="tier-frac">0/78</span>
+          </button>
+          <button type="button" class="tier-btn" role="radio" data-tier="Easy" aria-checked="false" tabindex="-1">
+            <span>Easy</span><span class="tier-frac">0/22</span>
+          </button>
+          <button type="button" class="tier-btn" role="radio" data-tier="Medium" aria-checked="false" tabindex="-1">
+            <span>Medium</span><span class="tier-frac">0/22</span>
+          </button>
+          <button type="button" class="tier-btn" role="radio" data-tier="Hard" aria-checked="false" tabindex="-1">
+            <span>Hard</span><span class="tier-frac">0/17</span>
+          </button>
+          <button type="button" class="tier-btn" role="radio" data-tier="Complex" aria-checked="false" tabindex="-1">
+            <span>Complex</span><span class="tier-frac">0/5</span>
+          </button>
+          <button type="button" class="tier-btn" role="radio" data-tier="Onsite" aria-checked="false" tabindex="-1">
+            <span>Onsite</span><span class="tier-frac">0/12</span>
+          </button>
+        </div>
+
+        <div class="filters">
+          <label class="field-label" for="topicFilter">Topic
+            <select id="topicFilter" class="field">
+              <option value="All topics">All topics</option>
+            </select>
+          </label>
+          <label class="field-label" for="labelFilter">Label
+            <select id="labelFilter" class="field">
+              <option value="All labels">All labels</option>
+              <option value="PYQ">Verified PYQ</option>
+              <option value="Official sample">Official sample</option>
+              <option value="Practice">Practice</option>
+            </select>
+          </label>
+          <label class="field-label" for="statusFilter">Status
+            <select id="statusFilter" class="field">
+              <option value="All statuses">All statuses</option>
+              <option value="not-started">Not started</option>
+              <option value="solved">Solved</option>
+              <option value="revise">Revise</option>
+            </select>
+          </label>
+          <label class="field-label" for="searchFilter">Search
+            <input id="searchFilter" class="field" type="search" placeholder="e.g. gcd, segment, string" autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="problem-results" class="results-bar">
+          <p id="resultCount">Showing 78 problems of 78</p>
+          <button type="button" id="resetFilters" class="quiet-btn">Reset filters</button>
+        </div>
+
+        <div class="table-wrap" id="tableWrap" tabindex="0" aria-label="Problem table. Scroll sideways if a column is out of view.">
+          <table class="prob-table" id="probTable">
+            <caption class="sr-only">
+              Infosys SP and DSE practice problems. Change Status to save Not started, Solved, or Revise on this device.
+            </caption>
+            <thead id="probHead"></thead>
+            <tbody id="probBody"></tbody>
+          </table>
+        </div>
+        <div class="card-list" id="cardList" aria-label="Problems"></div>
+        <p id="emptyState" class="empty" hidden>No problems match these filters.</p>
+        <p class="note">
+          Tier is the slot the question appeared in (Q1 Easy, Q2 Medium and so on) where the report gives an order. Onsite means the interview-day coding round. Numbers follow the 15-day order. Status is saved in this browser.
+        </p>
+      </section>
+
+      <section id="resources" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">What to trust</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Best free resources, ranked</h2>
+        </div>
+        <div class="panel">
+          <table class="stack-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Resource</th>
+                <th scope="col">Real PYQs?</th>
+                <th scope="col">Recency</th>
+                <th scope="col">Solutions</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Rank">1</td>
+                <td data-label="Resource"><a href="https://www.infosys.com/careers/hackwithinfy/2025/sample-questions_hwi.pdf" target="_blank" rel="noopener noreferrer">Infosys HackWithInfy 2025 sample PDF</a></td>
+                <td data-label="Real PYQs?">Official samples, 14</td>
+                <td data-label="Recency">2025</td>
+                <td data-label="Solutions">No, samples only</td>
+                <td data-label="Verdict"><span class="badge badge-good">Best official</span></td>
+              </tr>
+              <tr>
+                <td data-label="Rank">2</td>
+                <td data-label="Resource"><a href="https://interviewexperiences.in/company/infosys" target="_blank" rel="noopener noreferrer">interviewexperiences.in Infosys page</a></td>
+                <td data-label="Real PYQs?">Yes, 31 write-ups</td>
+                <td data-label="Recency">Up to Oct 2026</td>
+                <td data-label="Solutions">Rarely</td>
+                <td data-label="Verdict"><span class="badge badge-good">Best recent PYQs</span></td>
+              </tr>
+              <tr>
+                <td data-label="Rank">3</td>
+                <td data-label="Resource"><a href="https://leetcode.com/discuss/post/6954222/infosys-sp-dse-online-assessment-problem-rgpf/" target="_blank" rel="noopener noreferrer">LeetCode Discuss, HWI July 2025 OA</a></td>
+                <td data-label="Real PYQs?">Yes, 3 full statements</td>
+                <td data-label="Recency">Jul 2025</td>
+                <td data-label="Solutions">No</td>
+                <td data-label="Verdict">Full statements + samples</td>
+              </tr>
+              <tr>
+                <td data-label="Rank">4</td>
+                <td data-label="Resource"><a href="https://www.geeksforgeeks.org/interview-experiences/infosys-oa-experience-for-specialist-programmer/" target="_blank" rel="noopener noreferrer">GeeksforGeeks OA, Dec 2025</a></td>
+                <td data-label="Real PYQs?">Yes, 2 of 4</td>
+                <td data-label="Recency">Dec 2025</td>
+                <td data-label="Solutions">No</td>
+                <td data-label="Verdict">Shows 4-question format</td>
+              </tr>
+              <tr>
+                <td data-label="Rank">5</td>
+                <td data-label="Resource"><a href="https://www.naukri.com/code360/interview-experiences/infosys-pvt-limited/interview-experience-by-shivam-krishna-srivastava-on-campus-dec-2025" target="_blank" rel="noopener noreferrer">Code360 off-campus, Dec 2025</a></td>
+                <td data-label="Real PYQs?">Yes, 4</td>
+                <td data-label="Recency">Dec 2025</td>
+                <td data-label="Solutions">Approach notes</td>
+                <td data-label="Verdict">Good, one listing mismatched</td>
+              </tr>
+              <tr>
+                <td data-label="Rank">6</td>
+                <td data-label="Resource"><a href="https://github.com/apoorv-jn24/Infosys-SP-DSE-Questions" target="_blank" rel="noopener noreferrer">apoorv-jn24 GitHub guide</a></td>
+                <td data-label="Real PYQs?">Paraphrased patterns, 20</td>
+                <td data-label="Recency">Updated Oct 2026</td>
+                <td data-label="Solutions">Python, C++</td>
+                <td data-label="Verdict">Good structure, no Java</td>
+              </tr>
+              <tr>
+                <td data-label="Rank">7</td>
+                <td data-label="Resource"><a href="https://prepinsta.com/infosys-sp-and-dse/coding-questions/" target="_blank" rel="noopener noreferrer">PrepInsta free coding page</a></td>
+                <td data-label="Real PYQs?">Self-labelled “similar pattern”, 13</td>
+                <td data-label="Recency">Mostly 2021–22</td>
+                <td data-label="Solutions">C, C++, Java, Python</td>
+                <td data-label="Verdict"><span class="badge badge-warn">Dated, upsells paid</span></td>
+              </tr>
+              <tr>
+                <td data-label="Rank">8</td>
+                <td data-label="Resource"><a href="https://github.com/karthikreddy-7/Infosys-SP-Coding-Questions" target="_blank" rel="noopener noreferrer">karthikreddy-7 GitHub (159 stars)</a></td>
+                <td data-label="Real PYQs?">No, 5 classic GfG problems</td>
+                <td data-label="Recency">Last push Feb 2024</td>
+                <td data-label="Solutions">Java</td>
+                <td data-label="Verdict"><span class="badge badge-warn">Skip</span></td>
+              </tr>
+              <tr>
+                <td data-label="Rank">9</td>
+                <td data-label="Resource"><a href="https://www.dsaprep.dev/companies/infosys" target="_blank" rel="noopener noreferrer">dsaprep.dev Infosys 150</a></td>
+                <td data-label="Real PYQs?">No, LeetCode company tags</td>
+                <td data-label="Recency">n/a</td>
+                <td data-label="Solutions">Via LeetCode</td>
+                <td data-label="Verdict"><span class="badge badge-warn">Generic</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">All links above returned a working page on 30 Nov 2026. The PDF opens in a browser but blocks some download tools.</p>
+      </section>
+
+      <section id="plan" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">Day 1 to Day 15</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">15-day plan</h2>
+        </div>
+        <p class="note">
+          Mix letters: E Easy, M Medium, H Hard, C Complex. Onsite-round questions are slotted by their real difficulty, and harder days carry fewer problems. After Day 15, re-solve every Revise row and the hardest PYQs, sit one full mock, take a light day with the Java template, then the exam.
+        </p>
+        <div id="planList" class="plan-grid"></div>
+      </section>
+
+      <section id="revision" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">After the 15 days</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Revision and mocks</h2>
+        </div>
+        <div id="revisionList" class="rev-list"></div>
+      </section>
+
+      <section id="java" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">Wingspan editor</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Java tips for the Wingspan editor</h2>
+        </div>
+        <p class="note">Type this from memory. The Wingspan editor blocks pasting.</p>
+        <ul class="tip-list">
+          <li>Input often arrives one number per line (see the official PDF), so read by tokens, never by assuming one line per array.</li>
+          <li>Use long for every sum, product and answer; cast before multiplying, as in <span class="mono">(long) a * b</span>.</li>
+          <li>Modulo 1e9+7: keep MOD as a long, add MOD before % after subtraction, and use fast power with exponent MOD-2 for division.</li>
+          <li>Constraints reach n = 1e5–1e6 and N = 1e8 in counting problems: when N is huge, think matrix exponentiation, not a bigger DP array.</li>
+          <li>Recursive DFS on 1e5 nodes can overflow the stack: go iterative or run solve() in <span class="mono">new Thread(null, r, "m", 1 &lt;&lt; 26)</span>.</li>
+          <li>Arrays.sort on int[] can be forced into quadratic time; shuffle first or sort a long[] / Integer[].</li>
+          <li>Prefer int arrays over HashMap&lt;Integer, Integer&gt; in hot loops; boxing costs time. Never compare Integer objects with ==.</li>
+          <li>Build output in a StringBuilder or PrintWriter and flush once.</li>
+          <li>Precompute a smallest-prime-factor sieve up to max(A) once; many PYQs need prime factor counts.</li>
+          <li>About 12 hidden test cases per question, with partial marks: submit a brute force early, then optimise.</li>
+        </ul>
+        <div class="code-wrap">
+          <button type="button" id="copyTemplate" class="copy-btn">Copy template</button>
+          <pre><code id="javaTemplate"></code></pre>
+        </div>
+      </section>
+
+      <section id="sources" class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-zinc-850 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">Where this came from</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Sources</h2>
+        </div>
+        <div class="source-grid">
+          <a class="source-card" href="https://www.infosys.com/careers/hackwithinfy/2025/sample-questions_hwi.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="site">infosys.com</span>
+            <span class="title">HackWithInfy 2025 sample questions (PDF)</span>
+          </a>
+          <a class="source-card" href="https://leetcode.com/discuss/post/6954222/infosys-sp-dse-online-assessment-problem-rgpf/" target="_blank" rel="noopener noreferrer">
+            <span class="site">leetcode.com</span>
+            <span class="title">Infosys SP/DSE OA problems, July 2025</span>
+          </a>
+          <a class="source-card" href="https://www.geeksforgeeks.org/interview-experiences/infosys-oa-experience-for-specialist-programmer/" target="_blank" rel="noopener noreferrer">
+            <span class="site">geeksforgeeks.org</span>
+            <span class="title">Infosys OA for SP, 18 Dec 2025</span>
+          </a>
+          <a class="source-card" href="https://www.naukri.com/code360/interview-experiences/infosys-pvt-limited/interview-experience-by-shivam-krishna-srivastava-on-campus-dec-2025" target="_blank" rel="noopener noreferrer">
+            <span class="site">naukri.com/code360</span>
+            <span class="title">SP off-campus experience, 14 Dec 2025</span>
+          </a>
+          <a class="source-card" href="https://interviewexperiences.in/company/infosys" target="_blank" rel="noopener noreferrer">
+            <span class="site">interviewexperiences.in</span>
+            <span class="title">Infosys interview experiences, 2022–2026</span>
+          </a>
+          <a class="source-card" href="https://www.reddit.com/r/developersIndia/comments/1psz4di/my_experience_of_infosys_dse_sp_l1_l2_l3_exam/" target="_blank" rel="noopener noreferrer">
+            <span class="site">reddit.com</span>
+            <span class="title">Infosys DSE, SP L1–L3 exam, Dec 2025</span>
+          </a>
+          <a class="source-card" href="https://leetcode.com/discuss/post/5586412/online-assesment-infosys-by-anonymous_us-57hd/" target="_blank" rel="noopener noreferrer">
+            <span class="site">leetcode.com</span>
+            <span class="title">Infosys OA, Aug 2024</span>
+          </a>
+          <a class="source-card" href="https://medium.com/@guptagovind516/infosys-specialist-programmer-sp-2025-experience-14e352fecfcc" target="_blank" rel="noopener noreferrer">
+            <span class="site">medium.com</span>
+            <span class="title">SP 2025 experience (OA Dec 2024)</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-zinc-850 py-10 text-center text-xs text-slate-500 dark:text-zinc-500">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>© 2026 Vighnesh Pawar · Infosys SP &amp; DSE sheet</p>
+        <div class="flex items-center gap-4 text-slate-600 dark:text-zinc-400">
+          <a href="../" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+          <a href="https://github.com/thevighneshpawar" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
