@@ -247,4 +247,79 @@
       emailBtn.addEventListener("click", function () { submitTo("email"); });
     }
   }
+
+  var deck = document.querySelector("[data-deck]");
+  if (deck) {
+    var stage = deck.querySelector(".deck__stage");
+    var deckCards = Array.prototype.slice.call(deck.querySelectorAll("[data-card]"));
+    var deckIndex = 0;
+    var deckTimer = 0;
+    var deckHold = false;
+    var deckSeen = false;
+
+    function paintDeck() {
+      deckCards.forEach(function (card, i) {
+        var offset = (i - deckIndex + deckCards.length) % deckCards.length;
+        card.setAttribute("data-offset", String(offset));
+        card.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+      });
+    }
+
+    function stepDeck(dir) {
+      deckIndex = (deckIndex + dir + deckCards.length) % deckCards.length;
+      paintDeck();
+    }
+
+    paintDeck();
+
+    var prevCard = deck.querySelector("[data-deck-prev]");
+    var nextCard = deck.querySelector("[data-deck-next]");
+    if (prevCard) prevCard.addEventListener("click", function () { stepDeck(-1); });
+    if (nextCard) nextCard.addEventListener("click", function () { stepDeck(1); });
+
+    if (stage) {
+      var dragX = 0;
+      var dragging = false;
+      stage.addEventListener("pointerdown", function (event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        dragging = true;
+        dragX = event.clientX;
+      });
+      stage.addEventListener("pointerup", function (event) {
+        if (!dragging) return;
+        dragging = false;
+        var delta = event.clientX - dragX;
+        if (delta <= -48) stepDeck(1);
+        else if (delta >= 48) stepDeck(-1);
+      });
+      stage.addEventListener("pointercancel", function () { dragging = false; });
+      stage.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") stepDeck(1);
+        if (event.key === "ArrowLeft") stepDeck(-1);
+      });
+    }
+
+    function queueDeck() {
+      window.clearInterval(deckTimer);
+      if (reduced || deckHold || !deckSeen || document.hidden) return;
+      deckTimer = window.setInterval(function () { stepDeck(1); }, 4800);
+    }
+
+    deck.addEventListener("pointerenter", function () { deckHold = true; queueDeck(); });
+    deck.addEventListener("pointerleave", function () { deckHold = false; queueDeck(); });
+    deck.addEventListener("focusin", function () { deckHold = true; queueDeck(); });
+    deck.addEventListener("focusout", function () { deckHold = false; queueDeck(); });
+    document.addEventListener("visibilitychange", queueDeck);
+
+    if (!reduced && "IntersectionObserver" in window) {
+      var deckWatch = new IntersectionObserver(function (entries) {
+        deckSeen = entries.some(function (entry) { return entry.isIntersecting; });
+        queueDeck();
+      }, { threshold: 0.35 });
+      deckWatch.observe(deck);
+    } else {
+      deckSeen = true;
+      queueDeck();
+    }
+  }
 })();
